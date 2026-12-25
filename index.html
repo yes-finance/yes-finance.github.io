@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>YES Finance</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.gstatic.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src 'self' https://*.googleapis.com https://www.gstatic.com; img-src 'self' data:; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta name="description" content="สมุดบันทึกการเทรด TFEX คำนวณกำไรหลังหักค่าคอม ใช้ได้ทั้งมือถือและคอมพิวเตอร์">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/favicon.png">
+<link rel="apple-touch-icon" href="icons/apple-180.png">
+<meta name="apple-mobile-web-app-title" content="YES Finance">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f3b30">
+<link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<section id="v-auth" hidden>
+  <div class="pitch">
+    <div class="brand"><img src="icons/icon-192.png" alt="">YES Finance</div>
+    <h1>รู้กำไรจริงทุกไม้<br>หลังหักค่าคอม</h1>
+    <p>สมุดบันทึกการเทรด TFEX ที่ใส่ตัวคูณของทุกสินค้าไว้ให้แล้ว ใช้ได้ทั้งมือถือและคอมพิวเตอร์</p>
+    <svg viewBox="0 0 620 230" role="img" aria-label="ภาพตัวอย่างกราฟเงินคงเหลือ"><path d="M0 200 70 176 140 188 210 140 280 152 350 104 420 118 490 66 600 30V230H0Z" fill="#1b5243"/><path d="M0 200H600" stroke="#6f9a89" stroke-dasharray="3 6"/><path d="M0 200 70 176 140 188 210 140 280 152 350 104 420 118 490 66 600 30" fill="none" stroke="#a9e5c9" stroke-width="4" stroke-linejoin="round"/><circle cx="600" cy="30" r="9" fill="#ff6b45"/><g fill="none" stroke-width="3" stroke-linecap="round"><path d="M105 104V160M245 78V130M455 26V92" stroke="#a9e5c9"/><path d="M175 98V160M385 52V104" stroke="#ff6b45"/></g><g fill="#a9e5c9"><path d="M94 116h22v30H94zM234 88h22v30h-22zM444 38h22v40h-22z"/></g><g fill="#ff6b45"><path d="M164 110h22v34h-22zM374 62h22v28h-22z"/></g></svg>
+  </div>
+  <div class="gate">
+    <div class="seg" id="modeSeg"><button type="button" data-v="in" aria-pressed="true">เข้าสู่ระบบ</button><button type="button" data-v="up" aria-pressed="false">สมัครใช้งาน</button></div>
+    <form id="authForm" novalidate>
+      <label id="nameBox" hidden>ชื่อที่แสดง<input class="field" id="aName" autocomplete="name" maxlength="40"></label>
+      <label>อีเมล<input class="field" id="aMail" type="email" autocomplete="username" inputmode="email"></label>
+      <div class="pw"><label>รหัสผ่าน<input class="field" id="aPass" type="password" autocomplete="current-password"></label><button type="button" id="aShow" aria-label="แสดงรหัสผ่าน">แสดง</button></div>
+      <p class="small mute" id="passHint" hidden style="margin:-8px 0 0">อย่างน้อย 8 ตัวอักษร และไม่ซ้ำกับรหัสของเว็บอื่น</p>
+      <p class="warn" id="aErr" role="alert" hidden></p><p class="ok" id="aOk" role="status" hidden></p>
+      <button class="btn go" id="aGo">เข้าสู่ระบบ</button>
+      <div class="row"><button type="button" class="link" id="aForgot">ลืมรหัสผ่าน</button><button type="button" class="link" id="aDemo">ลองดูตัวอย่าง</button></div>
+    </form>
+    <p class="small mute">ผู้ใช้คนอื่นมองไม่เห็นข้อมูลเทรดของคุณ แต่ผู้ดูแลระบบเข้าถึงฐานข้อมูลได้ เว็บนี้เป็นเครื่องมือจดบันทึก ไม่ใช่คำแนะนำการลงทุน</p>
+  </div>
+</section>
+<header>
+  <div class="wrap">
+    <div class="bar"><h1>YES Finance</h1>
+      <select id="tab" aria-label="เลือกช่วงเวลา"></select>
+      <button class="icon" id="reload" aria-label="รีเฟรชข้อมูล"><svg class="i" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2 6M20 5v6h-6"/></svg></button>
+    </div>
+    <div id="hero" hidden>
+      <p class="lead">กำไร/ขาดทุนสุทธิ (บาท)</p>
+      <div class="net" id="net"></div>
+      <div class="hsub" id="hsub"></div>
+      <svg id="curve" role="img" aria-label="กราฟเงินคงเหลือหลังปิดแต่ละไม้"></svg>
+      <div id="tip" class="small" aria-live="polite"></div>
+    </div>
+  </div>
+</header>
+<div id="note" hidden><div class="wrap small row"><span id="noteText"></span><button class="link" id="leaveDemo" style="color:inherit;flex:none">ออกจากตัวอย่าง</button></div></div>
+<main class="wrap">
+  <section id="v-wait" class="empty"><p id="waitText">กำลังโหลด…</p><p style="margin-top:14px"><button class="btn" id="retry" hidden>ลองใหม่</button></p></section>
+  <section id="v-setup" hidden><form class="card sets" id="setupForm" style="height:auto;max-width:520px;margin:auto">
+    <div><h2>สร้างสมุดเทรดของคุณ</h2><p class="mute" style="margin-top:6px">ใส่เงินต้นของเดือนที่จะเริ่มบันทึก แก้ทีหลังได้</p></div>
+    <label>เงินต้น (บาท)<input class="field big" id="suCap" inputmode="decimal" placeholder="30,000"></label>
+    <label>ชื่อเดือนแรก<input class="field" id="suName"></label>
+    <p class="warn" id="suErr" role="alert" hidden></p>
+    <button class="btn go" id="suGo">สร้างสมุดเทรด</button><button type="button" class="link" id="suOut">ออกจากระบบ</button></form></section>
+  <section id="v-home" hidden><div class="cols">
+    <div class="stack2">
+      <div class="card"><div class="stats" id="stats"></div><div id="wl"></div><div class="more" id="more"></div></div>
+    </div>
+    <div class="stack2">
+      <div class="card"><div class="row"><h2 id="calTitle"></h2><div class="nav2">
+        <button id="calPrev" aria-label="เดือนก่อนหน้า"><svg class="i" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button>
+        <button id="calNext" aria-label="เดือนถัดไป"><svg class="i" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button></div></div>
+        <div class="cal" id="cal"></div></div>
+      <div class="card"><h2>กำไรสุทธิแยกตามสินทรัพย์</h2><div id="assets"></div></div>
+    </div>
+  </div></section>
+  <section id="v-list" hidden>
+    <div class="tools"><input class="search" id="q" type="search" placeholder="ค้นหาสินทรัพย์ วันที่ หรือหมายเหตุ" aria-label="ค้นหา"><div class="chips" id="filter"></div></div>
+    <div id="trades"></div>
+  </section>
+  <section id="v-set" hidden><div class="cols">
+    <form class="card sets" id="setForm" style="height:auto">
+      <div><h2>เงินต้นและค่าคอมมิชชั่น</h2><p class="small mute" id="setFor"></p></div>
+      <div class="two"><label>เงินต้น (บาท)<input class="field" id="cap" inputmode="decimal"></label>
+      <label>USD/THB (Gold-D)<input class="field" id="fx" inputmode="decimal"></label></div>
+      <div class="two"><label>VAT (%)<input class="field" id="vat" inputmode="decimal"></label>
+      <label>จำนวนข้างที่คิดค่าคอม<input class="field" id="sides" inputmode="numeric"></label></div>
+      <div><div class="rates" id="rates"></div><p class="small mute" style="margin-top:10px">ค่าคอมก่อน VAT ต่อสัญญาต่อข้าง แก้ให้ตรงกับโบรกเกอร์ของคุณ ช่อง % คิดจากมูลค่าสัญญา ใช้กับหุ้นรายตัว อัตราเริ่มต้นอ้างอิงประกาศบัวหลวง ช่องทางออนไลน์ ขั้นแรก มีผล 1 ส.ค. 2569</p></div>
+      <details><summary>เพิ่มสินค้าใหม่</summary><div id="cols3"><label>รหัส<input class="field" id="npCode" maxlength="20" autocapitalize="characters"></label><label>ตัวคูณ<input class="field" id="npMult" inputmode="decimal"></label><label>ค่าคอม (บาท)<input class="field" id="npFee" inputmode="decimal"></label></div></details>
+      <button class="btn" id="setSave">บันทึกการตั้งค่า</button>
+    </form>
+    <div class="stack2">
+      <form class="card sets" id="newForm" style="height:auto" hidden>
+        <div><h2>เริ่มเดือนใหม่</h2><p class="small mute">เริ่มจากหน้าว่าง หรือนำเข้ารายการเดิมจากไฟล์ CSV</p></div>
+        <div class="two"><label>ชื่อเดือน<input class="field" id="newName" maxlength="60"></label>
+        <label>เงินต้น (บาท)<input class="field" id="newCap" inputmode="decimal"></label></div>
+        <label>ไฟล์ CSV (ไม่บังคับ)<input class="field" id="newCsv" type="file" accept=".csv,text/csv" style="padding-top:10px"></label>
+        <p class="small mute">ใช้ไฟล์จาก Google Sheet Trading Journal ได้ เปิดแท็บเดือนนั้นแล้วเลือก ไฟล์ > ดาวน์โหลด > CSV</p>
+        <button class="btn">สร้างเดือน</button>
+      </form>
+      <form class="card sets" id="monthForm" style="height:auto"><div><h2 id="monthTitle"></h2></div>
+        <label>ชื่อเดือน<input class="field" id="mName" maxlength="60"></label>
+        <div class="btns"><button class="btn line">เปลี่ยนชื่อ</button><button type="button" class="btn line" id="mCsv">ดาวน์โหลด CSV</button><button type="button" class="btn line danger" id="mDel">ลบเดือนนี้</button></div></form>
+      <div class="card sets" id="accCard"><div><h2>บัญชีของคุณ</h2><p class="small mute" id="accWho" style="overflow-wrap:anywhere"></p></div>
+        <div class="btns"><button class="btn line" id="accReset">เปลี่ยนรหัสผ่าน</button><button class="btn line" id="accOut">ออกจากระบบ</button></div>
+        <details><summary class="danger">ลบบัญชีและข้อมูลทั้งหมด</summary><form id="accDel" style="height:auto;gap:10px"><p class="small mute">ลบแล้วกู้คืนไม่ได้ ใส่รหัสผ่านเพื่อยืนยัน</p><input type="email" id="accMail" autocomplete="username" hidden><input class="field" id="accPass" type="password" autocomplete="current-password" aria-label="รหัสผ่าน"><button class="btn line danger">ลบบัญชีถาวร</button></form></details></div>
+      <div class="card"><h2>ติดตั้งเป็นแอป</h2><button class="btn" id="install" hidden style="margin-top:12px">ติดตั้ง YES Finance</button>
+        <p class="small mute" style="margin-top:8px">iPhone (Safari)</p><ol><li>เปิดลิงก์ของแอปนี้</li><li>กดปุ่มแชร์ แล้วเลือก “เพิ่มไปยังหน้าจอโฮม”</li></ol>
+        <p class="small mute" style="margin-top:12px">Android (Chrome)</p><ol><li>เปิดลิงก์ของแอปนี้</li><li>กดเมนู ⋮ แล้วเลือก “เพิ่มลงในหน้าจอหลัก”</li></ol><p class="small mute" style="margin-top:12px">คอมพิวเตอร์ (Chrome หรือ Edge)</p><ol><li>กดไอคอนติดตั้งที่ท้ายช่องที่อยู่เว็บ</li></ol></div>
+    </div>
+  </div></section>
+</main>
+<nav aria-label="เมนูหลัก" hidden><div><span class="brand logo"><img src="icons/icon-192.png" alt="">YES Finance</span>
+  <button data-go="home"><svg class="i" viewBox="0 0 24 24"><path d="M4 19V11M10 19V5M16 19v-6M21 19H3"/></svg>สรุป</button>
+  <button data-go="list"><svg class="i" viewBox="0 0 24 24"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg>รายการ</button>
+  <button id="add" aria-label="บันทึกไม้ใหม่" disabled><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><span>บันทึกไม้</span></button>
+  <button data-go="open"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg><span id="openLab">ถืออยู่</span></button>
+  <button data-go="set"><svg class="i" viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg>ตั้งค่า</button>
+</div></nav>
+
+<dialog id="dlg" aria-labelledby="dlgTitle"><form id="tf" autocomplete="off">
+  <div class="top"><h2 id="dlgTitle">บันทึกไม้ใหม่</h2><button type="button" id="close" aria-label="ปิด" style="width:44px"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <div class="body">
+    <div><span class="lab">สินทรัพย์</span><div class="seg" id="assetSeg"></div><select class="field" id="fAsset" aria-label="สินทรัพย์ทั้งหมด" style="margin-top:8px"></select></div>
+    <div class="seg" id="sideSeg"><button type="button" data-v="LONG">Long ซื้อ</button><button type="button" data-v="SHORT">Short ขาย</button></div>
+    <div class="two"><label>ราคาเปิด<input class="field big" id="fOpen" inputmode="decimal"></label>
+      <label>ราคาปิด<input class="field big" id="fClose" inputmode="decimal" placeholder="ยังไม่ปิด"></label></div>
+    <div class="two"><div><label for="fQty">จำนวนสัญญา</label><div class="step"><button type="button" id="minus" aria-label="ลดจำนวน">−</button><input class="field" id="fQty" inputmode="numeric"><button type="button" id="plus" aria-label="เพิ่มจำนวน">+</button></div></div>
+      <label><span id="serLab">ซีรีส์</span><input class="field" id="fSeries" maxlength="16" autocapitalize="characters" placeholder="H27"></label></div>
+    <div class="two"><label>Take Profit<input class="field" id="fTp" inputmode="decimal"></label><label>Cut Loss<input class="field" id="fSl" inputmode="decimal"></label></div>
+    <p class="warn" id="planWarn" hidden></p>
+    <div><span class="lab">ออกตาม</span><div class="seg" id="exitSeg"><button type="button" data-v="TP">TP</button><button type="button" data-v="SL">SL</button><button type="button" data-v="Manual">Manual</button></div></div>
+    <div class="two"><label>วันที่<input class="field" id="fDate" type="date"></label><label>เดือนที่บันทึก<select class="field" id="fTab"></select></label></div>
+    <label>หมายเหตุ<textarea class="field" id="fNote" placeholder="เหตุผลที่เข้า อารมณ์ สิ่งที่เรียนรู้"></textarea></label>
+  </div>
+  <div class="foot"><div class="row"><div><span class="small">กำไรสุทธิ</span><br><b id="pNet">–</b></div><div class="small" id="pInfo" style="text-align:right"></div></div>
+    <p class="warn" id="err" role="alert" hidden></p>
+    <div class="acts"><button type="button" class="btn line" id="del">ลบ</button><button class="btn go" id="save">บันทึก</button></div></div>
+</form></dialog>
+<div id="toast" role="status" hidden><span></span><button hidden>เลิกทำ</button></div>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>

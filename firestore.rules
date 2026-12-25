@@ -1,0 +1,53 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function own(uid) {
+      return request.auth != null && request.auth.uid == uid;
+    }
+    function text(v, max) {
+      return v is string && v.size() <= max;
+    }
+    function numOrNull(v) {
+      return v == null || v is number;
+    }
+
+    match /users/{uid} {
+      allow read, delete: if own(uid);
+      allow create, update: if own(uid)
+        && request.resource.data.keys().hasOnly(['vat', 'sides', 'fx', 'products', 'created'])
+        && request.resource.data.vat is number
+        && request.resource.data.sides is number
+        && numOrNull(request.resource.data.fx)
+        && request.resource.data.products is list
+        && request.resource.data.products.size() <= 100;
+
+      match /periods/{id} {
+        allow read, delete: if own(uid);
+        allow create, update: if own(uid)
+          && request.resource.data.keys().hasOnly(['name', 'cap', 'order'])
+          && text(request.resource.data.name, 60)
+          && request.resource.data.cap is number
+          && request.resource.data.order is number;
+      }
+
+      match /trades/{id} {
+        allow read, delete: if own(uid);
+        allow create, update: if own(uid)
+          && request.resource.data.keys().hasOnly(['period', 'date', 'asset', 'series', 'side', 'qty', 'open', 'close', 'tp', 'sl', 'exit', 'note', 'created'])
+          && text(request.resource.data.period, 60)
+          && text(request.resource.data.date, 10)
+          && text(request.resource.data.asset, 20)
+          && text(request.resource.data.series, 20)
+          && request.resource.data.side in ['LONG', 'SHORT']
+          && request.resource.data.qty is number
+          && request.resource.data.open is number
+          && numOrNull(request.resource.data.close)
+          && numOrNull(request.resource.data.tp)
+          && numOrNull(request.resource.data.sl)
+          && text(request.resource.data.exit, 20)
+          && text(request.resource.data.note, 2000)
+          && request.resource.data.created is number;
+      }
+    }
+  }
+}
