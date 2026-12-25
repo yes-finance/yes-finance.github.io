@@ -133,3 +133,6 @@ nav #add svg{width:22px;height:22px}nav .logo{order:-2}
 main{padding-bottom:48px}.bar h1{visibility:hidden}#toast{bottom:28px}.wrap{max-width:1180px}
 }
 @media(max-width:999px){nav #add span{display:none}}
+
+.agree{display:flex;gap:10px;align-items:flex-start;color:var(--ink);padding-block:6px}.agree input{width:22px;height:22px;flex:none;margin:0;accent-color:var(--up)}
+.agree a,.gate .small a,.card a{color:inherit;text-underline-offset:3px}

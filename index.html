@@ -30,11 +30,12 @@
       <label>อีเมล<input class="field" id="aMail" type="email" autocomplete="username" inputmode="email"></label>
       <div class="pw"><label>รหัสผ่าน<input class="field" id="aPass" type="password" autocomplete="current-password"></label><button type="button" id="aShow" aria-label="แสดงรหัสผ่าน">แสดง</button></div>
       <p class="small mute" id="passHint" hidden style="margin:-8px 0 0">อย่างน้อย 8 ตัวอักษร และไม่ซ้ำกับรหัสของเว็บอื่น</p>
+      <label class="agree" id="ageBox" hidden><input type="checkbox" id="aAge"><span>ฉันมีอายุ 20 ปีขึ้นไป และได้อ่าน<a href="privacy.html" target="_blank" rel="noopener">นโยบายความเป็นส่วนตัว</a>แล้ว</span></label>
       <p class="warn" id="aErr" role="alert" hidden></p><p class="ok" id="aOk" role="status" hidden></p>
       <button class="btn go" id="aGo">เข้าสู่ระบบ</button>
       <div class="row"><button type="button" class="link" id="aForgot">ลืมรหัสผ่าน</button><button type="button" class="link" id="aDemo">ลองดูตัวอย่าง</button></div>
     </form>
-    <p class="small mute">ผู้ใช้คนอื่นมองไม่เห็นข้อมูลเทรดของคุณ แต่ผู้ดูแลระบบเข้าถึงฐานข้อมูลได้ เว็บนี้เป็นเครื่องมือจดบันทึก ไม่ใช่คำแนะนำการลงทุน</p>
+    <p class="small mute">ผู้ใช้คนอื่นมองไม่เห็นข้อมูลเทรดของคุณ แต่ผู้ดูแลระบบเข้าถึงฐานข้อมูลได้ เว็บนี้เป็นเครื่องมือจดบันทึก ไม่ใช่คำแนะนำการลงทุน <a href="privacy.html">นโยบายความเป็นส่วนตัว</a></p>
   </div>
 </section>
 <header>
@@ -103,6 +104,7 @@
       <div class="card sets" id="accCard"><div><h2>บัญชีของคุณ</h2><p class="small mute" id="accWho" style="overflow-wrap:anywhere"></p></div>
         <div class="btns"><button class="btn line" id="accReset">เปลี่ยนรหัสผ่าน</button><button class="btn line" id="accOut">ออกจากระบบ</button></div>
         <details><summary class="danger">ลบบัญชีและข้อมูลทั้งหมด</summary><form id="accDel" style="height:auto;gap:10px"><p class="small mute">ลบแล้วกู้คืนไม่ได้ ใส่รหัสผ่านเพื่อยืนยัน</p><input type="email" id="accMail" autocomplete="username" hidden><input class="field" id="accPass" type="password" autocomplete="current-password" aria-label="รหัสผ่าน"><button class="btn line danger">ลบบัญชีถาวร</button></form></details></div>
+      <div class="card"><h2>ความเป็นส่วนตัว</h2><p class="small" style="margin-top:8px"><a href="privacy.html" target="_blank" rel="noopener">อ่านนโยบายความเป็นส่วนตัว</a></p></div>
       <div class="card"><h2>ติดตั้งเป็นแอป</h2><button class="btn" id="install" hidden style="margin-top:12px">ติดตั้ง YES Finance</button>
         <p class="small mute" style="margin-top:8px">iPhone (Safari)</p><ol><li>เปิดลิงก์ของแอปนี้</li><li>กดปุ่มแชร์ แล้วเลือก “เพิ่มไปยังหน้าจอโฮม”</li></ol>
         <p class="small mute" style="margin-top:12px">Android (Chrome)</p><ol><li>เปิดลิงก์ของแอปนี้</li><li>กดเมนู ⋮ แล้วเลือก “เพิ่มลงในหน้าจอหลัก”</li></ol><p class="small mute" style="margin-top:12px">คอมพิวเตอร์ (Chrome หรือ Edge)</p><ol><li>กดไอคอนติดตั้งที่ท้ายช่องที่อยู่เว็บ</li></ol></div>

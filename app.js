@@ -218,7 +218,7 @@ $('reload').onclick=()=>!busy&&load();$('retry').onclick=()=>api?load():boot();
 
 /* ---------- บัญชีผู้ใช้ ---------- */
 let mode='in';
-const setMode=m=>{mode=m;const up=m==='up';$('modeSeg').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===m));$('nameBox').hidden=$('passHint').hidden=!up;$('aForgot').hidden=up;$('aPass').autocomplete=up?'new-password':'current-password';$('aGo').textContent=up?'สมัครใช้งาน':'เข้าสู่ระบบ';say()};
+const setMode=m=>{mode=m;const up=m==='up';$('modeSeg').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===m));$('nameBox').hidden=$('passHint').hidden=$('ageBox').hidden=!up;$('aForgot').hidden=up;$('aPass').autocomplete=up?'new-password':'current-password';$('aGo').textContent=up?'สมัครใช้งาน':'เข้าสู่ระบบ';say()};
 const say=(bad='',ok='')=>{$('aErr').textContent=bad;$('aErr').hidden=!bad;$('aOk').textContent=ok;$('aOk').hidden=!ok};
 /* ล้างข้อมูลของผู้ใช้เดิมออกจากหน้าจอและหน่วยความจำ */
 function reset(){api=null;G=null;tabs=[];S={view:'home',tab:null,filter:'ALL',q:'',month:null,form:null};$('q').value='';if($('dlg').open)$('dlg').close();$('toast').hidden=true;for(const i of ['trades','stats','assets','cal','more','wl','rates','accWho','tab'])$(i).textContent='';for(const f of ['setupForm','newForm','authForm','accDel'])$(f).reset()}
@@ -228,7 +228,7 @@ async function enter(driver,demo){reset();isDemo=demo;$('v-auth').hidden=true;fo
 $('modeSeg').onclick=e=>{const b=e.target.closest('button');if(b)setMode(b.dataset.v)};
 $('aShow').onclick=()=>{const show=$('aPass').type==='password';$('aPass').type=show?'text':'password';$('aShow').textContent=show?'ซ่อน':'แสดง';$('aShow').setAttribute('aria-label',show?'ซ่อนรหัสผ่าน':'แสดงรหัสผ่าน')};
 $('authForm').onsubmit=async e=>{e.preventDefault();const name=$('aName').value.trim(),mail=$('aMail').value.trim(),pass=$('aPass').value,up=mode==='up';
-  if(up&&!name)return say('ใส่ชื่อที่แสดง');if(!mail.includes('@'))return say('ใส่อีเมล');if(!pass)return say('ใส่รหัสผ่าน');if(up&&pass.length<8)return say('รหัสผ่านต้องมีอย่างน้อย 8 ตัวอักษร');
+  if(up&&!name)return say('ใส่ชื่อที่แสดง');if(!mail.includes('@'))return say('ใส่อีเมล');if(!pass)return say('ใส่รหัสผ่าน');if(up&&pass.length<8)return say('รหัสผ่านต้องมีอย่างน้อย 8 ตัวอักษร');if(up&&!$('aAge').checked)return say('ติ๊กยืนยันอายุและการอ่านนโยบายก่อนสมัคร');
   if(!fb)return say('ระบบสมาชิกยังไม่เปิดใช้งาน ลองดูตัวอย่างได้ก่อน');say();$('aGo').disabled=true;$('aGo').textContent='รอสักครู่…';
   try{await(up?fb.account.signUp(name,mail,pass):fb.account.signIn(mail,pass))}catch(x){say(x.message)}finally{$('aGo').disabled=false;$('aGo').textContent=mode==='up'?'สมัครใช้งาน':'เข้าสู่ระบบ'}};
 $('aForgot').onclick=async()=>{const mail=$('aMail').value.trim();if(!mail.includes('@'))return say('ใส่อีเมลก่อน แล้วกดลืมรหัสผ่าน');if(!fb)return say('ระบบสมาชิกยังไม่เปิดใช้งาน');

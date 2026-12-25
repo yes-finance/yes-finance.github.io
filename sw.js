@@ -1,6 +1,6 @@
 /* เปิดหน้าแอปได้แม้เน็ตหลุด ข้อมูลเทรดไม่ถูกเก็บในแคชนี้ */
-const CACHE = 'yes-finance-1';
-const SHELL = ['./', 'styles.css', 'app.js', 'store.js', 'csv.js', 'firebase.js', 'config.js', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/favicon.png'];
+const CACHE = 'yes-finance-2';
+const SHELL = ['./', 'privacy.html', 'styles.css', 'app.js', 'store.js', 'csv.js', 'firebase.js', 'config.js', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/favicon.png'];
 self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x !== CACHE).map(x => caches.delete(x)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', e => {
